@@ -1,0 +1,15 @@
+@model string?
+<input type="hidden" id="PainMarks" name="PainMarks" value="@Model">
+<svg id="body" viewBox="0 0 400 430" data-edit="@ViewData["Edit"]" aria-label="Body diagram, front and back">
+  <defs><path id="fig" d="M88 62L88 78L55 88L45 150L25 225L40 230L62 160L72 130L75 190L65 240L70 320L72 390L90 390L96 310L100 245L104 310L110 390L128 390L130 320L135 240L125 190L128 130L138 160L160 230L175 225L155 150L145 88L112 78L112 62Z"/></defs>
+  <g fill="#fff" stroke="#0b2f63" stroke-width="2">
+    <circle cx="100" cy="40" r="24"/><use href="#fig"/>
+    <circle cx="300" cy="40" r="24"/><use href="#fig" x="200"/>
+    <path d="M300 82V200"/>
+  </g>
+  <g fill="#0b2f63" font-size="15" text-anchor="middle">
+    <text x="50" y="405">R</text><text x="150" y="405">L</text><text x="250" y="405">L</text><text x="350" y="405">R</text>
+    <text x="100" y="425">Front</text><text x="300" y="425">Back</text>
+  </g>
+  <g id="marks" fill="#d91c1c" fill-opacity=".75"></g>
+</svg>

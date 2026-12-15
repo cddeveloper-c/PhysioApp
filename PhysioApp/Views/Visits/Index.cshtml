@@ -1,0 +1,27 @@
+@model List<Visit>
+<h1 class="h4">Patient visits</h1>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-sm-6"><input name="q" value="@ViewBag.Q" class="form-control" placeholder="Name or contact number"></div>
+  <div class="col-sm-3"><input type="date" name="date" value="@ViewBag.Date" class="form-control"></div>
+  <div class="col-sm-3"><button class="btn btn-primary">Search</button> <a class="btn btn-link" asp-action="Index">Clear</a></div>
+</form>
+@if (Model.Count == 0) { <p>No visits found. Add a visit from the Patients page.</p> }
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Date</th><th>Form</th><th>Name</th><th>Contact</th><th>Diagnosis</th><th>Next visit</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var v in Model)
+  {
+    <tr>
+      <td>@v.VisitDate.ToString("dd/MM/yyyy")</td><td>@(v.IsRx ? "Prescription" : "Assessment")</td><td><a asp-controller="Patients" asp-action="History" asp-route-id="@v.PatientId">@v.Patient!.Name</a></td><td>@v.Patient.ContactNo</td>
+      <td>@v.Diagnosis</td><td>@v.NextVisitDate?.ToString("dd/MM/yyyy")</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@v.Id">View</a>
+        <a class="btn btn-sm btn-outline-secondary" asp-action="Form" asp-route-id="@v.Id">Edit</a>
+        <a class="btn btn-sm btn-outline-success" asp-action="Form" asp-route-patientId="@v.PatientId" asp-route-type="@v.FormType">New visit</a>
+        <form asp-action="Delete" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this visit?')">
+          <button class="btn btn-sm btn-outline-danger">Delete</button></form>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table></div>

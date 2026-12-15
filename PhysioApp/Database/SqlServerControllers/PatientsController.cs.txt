@@ -1,0 +1,44 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PhysioApp.Data;
+using PhysioApp.Models;
+
+namespace PhysioApp.Controllers;
+
+public class PatientsController(AppDbContext db) : Controller
+{
+    public async Task<IActionResult> Index(string? q)
+    {
+        var list = db.Patients.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(q)) list = list.Where(p => p.Name.Contains(q) || p.ContactNo.Contains(q));
+        ViewBag.Q = q;
+        return View(await list.OrderBy(p => p.Name).Take(200).ToListAsync());
+    }
+
+    public async Task<IActionResult> Edit(int? id) =>
+        id == null ? View(new Patient()) : await db.Patients.FindAsync(id) is { } p ? View(p) : NotFound();
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(Patient patient)
+    {
+        if (!ModelState.IsValid) return View(patient);
+        db.Update(patient);
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(History), new { id = patient.Id });
+    }
+
+    public async Task<IActionResult> History(int id)
+    {
+        if (await db.Patients.FindAsync(id) is not { } patient) return NotFound();
+        ViewBag.Visits = await db.Visits.Where(v => v.PatientId == id)
+            .OrderByDescending(v => v.VisitDate).ThenByDescending(v => v.Id).ToListAsync();
+        return View(patient);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await db.Patients.Where(p => p.Id == id).ExecuteDeleteAsync();
+        return RedirectToAction(nameof(Index));
+    }
+}

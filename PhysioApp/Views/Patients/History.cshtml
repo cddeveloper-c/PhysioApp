@@ -1,0 +1,23 @@
+@model Patient
+@{ var visits = (List<Visit>)ViewBag.Visits; }
+<h1 class="h4">@Model.Name</h1>
+<p>@Model.Gender, @Model.ContactNo<br>Address: @Model.Address<br>Occupation: @Model.Occupation</p>
+<div class="no-print mb-3">
+  <a class="btn btn-success" asp-controller="Visits" asp-action="Form" asp-route-patientId="@Model.Id" asp-route-type="Assessment">New assessment</a>
+  <a class="btn btn-success" asp-controller="Visits" asp-action="Form" asp-route-patientId="@Model.Id" asp-route-type="Prescription">New prescription</a>
+  <button class="btn btn-outline-primary" onclick="window.print()">Print history</button>
+</div>
+<h2>Visit history (@visits.Count)</h2>
+@if (visits.Count == 0) { <p>No visits yet.</p> }
+@foreach (var v in visits)
+{
+  <article class="panel mb-2">
+    <b>@v.VisitDate.ToString("dd/MM/yyyy")</b>, @(v.IsRx ? "Prescription" : "Assessment"), age @v.Age
+    <div>Complaints: @string.Join(", ", v.Complaints) @v.OtherComplaint @v.History</div>
+    <div>Findings: @v.Findings</div>
+    <div>Diagnosis: @v.Diagnosis</div>
+    <div>Treatment: @string.Join(", ", v.Treatments.Concat(v.Prescription)) @v.OtherTreatment</div>
+    <div>Pain score: @v.PainScale &emsp; BMI: @v.Bmi &emsp; Next visit: @v.NextVisitDate?.ToString("dd/MM/yyyy")</div>
+    <a class="no-print" asp-controller="Visits" asp-action="Details" asp-route-id="@v.Id">Open full form</a>
+  </article>
+}

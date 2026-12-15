@@ -1,0 +1,154 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\models\\visit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:models\\visit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\visits\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\visits\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\visits\\form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\visits\\form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\visits\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\visits\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\patients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\patients\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|c:\\users\\admin\\downloads\\sample data app\\physioapp\\physioapp\\views\\patients\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3F2504E0-4F89-41D3-9A0C-0305E82C3301}|PhysioApp.csproj|solutionrelative:views\\patients\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAAA8AAABQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T07:06:46.57Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Form.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Form.cshtml",
+              "RelativeDocumentMoniker": "Views\\Visits\\Form.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Form.cshtml",
+              "RelativeToolTip": "Views\\Visits\\Form.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T07:06:22.434Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Visits\\Index.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Index.cshtml",
+              "RelativeToolTip": "Views\\Visits\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T07:06:16.553Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Patient.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Models\\Patient.cs",
+              "RelativeDocumentMoniker": "Models\\Patient.cs",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Models\\Patient.cs",
+              "RelativeToolTip": "Models\\Patient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T07:05:17.835Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Visit.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Models\\Visit.cs",
+              "RelativeDocumentMoniker": "Models\\Visit.cs",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Models\\Visit.cs",
+              "RelativeToolTip": "Models\\Visit.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAAAwAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T07:05:16.089Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Visits\\Details.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Visits\\Details.cshtml",
+              "RelativeToolTip": "Views\\Visits\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T17:16:59.88Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "History.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Patients\\History.cshtml",
+              "RelativeDocumentMoniker": "Views\\Patients\\History.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Patients\\History.cshtml",
+              "RelativeToolTip": "Views\\Patients\\History.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T17:16:54.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Patients\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Patients\\Index.cshtml",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\Sample Data App\\PhysioApp\\PhysioApp\\Views\\Patients\\Index.cshtml",
+              "RelativeToolTip": "Views\\Patients\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-12T17:16:51.403Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

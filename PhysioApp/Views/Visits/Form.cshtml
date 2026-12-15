@@ -1,0 +1,73 @@
+@model Visit
+@{ var a = Model.IsRx ? "d-none" : ""; var r = Model.IsRx ? "" : "d-none"; }
+<h1 class="h4">@(Model.IsRx ? "Prescription form" : "Assessment form")</h1>
+<form asp-action="Save" method="post">
+  <input type="hidden" name="Id" value="@Model.Id"><input type="hidden" name="PatientId" value="@Model.PatientId"><input type="hidden" name="FormType" value="@Model.FormType">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="panel row g-2">
+    <div class="col-md-8"><label asp-for="Patient!.Name"></label><input asp-for="Patient!.Name" class="form-control"></div>
+    <div class="col-md-4"><label asp-for="VisitDate"></label><input asp-for="VisitDate" class="form-control"></div>
+    <div class="col-md-2"><label asp-for="Age"></label><input asp-for="Age" class="form-control"></div>
+    <div class="col-md-4"><div>Gender</div>
+      @foreach (var g in new[] { "Male", "Female", "Other" })
+      { <label class="me-3"><input type="radio" asp-for="Patient!.Gender" value="@g"> @g</label> }
+    </div>
+    <div class="col-md-6"><label asp-for="Patient!.ContactNo"></label><input asp-for="Patient!.ContactNo" class="form-control"></div>
+    <div class="col-12 @a"><label asp-for="Patient!.Address"></label><input asp-for="Patient!.Address" class="form-control"></div>
+    <div class="col-md-5 @r"><label asp-for="Patient!.Occupation"></label><input asp-for="Patient!.Occupation" class="form-control"></div>
+    <div class="col-md-3 @r"><label asp-for="HeightCm"></label><input asp-for="HeightCm" class="form-control"></div>
+    <div class="col-md-2 @r"><label asp-for="WeightKg"></label><input asp-for="WeightKg" class="form-control"></div>
+    <div class="col-md-2 @r"><label for="bmi">BMI</label><input id="bmi" class="form-control" value="@Model.Bmi" readonly></div>
+  </div>
+  <div class="row">
+    <div class="col-lg-4">
+      <div class="@r">
+<h2>Presenting complaints</h2>
+      @foreach (var c in Visit.ComplaintOptions)
+      { <label class="d-block"><input type="checkbox" name="Complaints" value="@c" checked="@Model.Complaints.Contains(c)"> @c</label> }
+      <input asp-for="OtherComplaint" class="form-control" placeholder="Other complaints">
+      </div>
+      <h2>Pain area</h2><p class="small">Click to mark. Click a mark to remove it.</p>
+      <partial name="_Body" model="Model.PainMarks" view-data='new ViewDataDictionary(ViewData) { { "Edit", "true" } }' />
+      <div class="@a">
+<h2>Pain scale (0 none, 10 worst)</h2>
+      @for (var i = 0; i <= 10; i++)
+      { <label class="text-center me-1"><input type="radio" asp-for="PainScale" value="@i"><br>@i</label> }
+      <h2>Functional goals</h2><textarea asp-for="FunctionalGoals" class="form-control" rows="4"></textarea>
+    </div>
+      </div>
+    <div class="col-lg-8">
+      <div class="@a">
+<h2>Chief complaints / history</h2><textarea asp-for="History" class="form-control" rows="3"></textarea>
+      </div>
+      <h2>Clinical assessment / findings</h2><textarea asp-for="Findings" class="form-control" rows="4"></textarea>
+      <h2>Diagnosis (provisional / clinical)</h2><textarea asp-for="Diagnosis" class="form-control" rows="2"></textarea>
+      <h2>Treatment plan</h2>
+      <div class="@a">
+<div class="row">
+      @foreach (var t in Visit.TreatmentOptions)
+      { <label class="col-md-6"><input type="checkbox" name="Treatments" value="@t" checked="@Model.Treatments.Contains(t)"> @t</label> }
+      </div>
+      <input asp-for="OtherTreatment" class="form-control mb-2" placeholder="Other treatment">
+      </div>
+      <div class="@r">
+@for (var i = 0; i < 5; i++)
+      { <div class="input-group mb-1"><span class="input-group-text">@(i + 1).</span><input name="Prescription" value="@Model.Prescription.ElementAtOrDefault(i)" class="form-control" aria-label="Prescription line @(i + 1)"></div> }
+      </div>
+      <div class="@a">
+<h2>Home exercise programme</h2><textarea asp-for="HomeExercise" class="form-control" rows="3"></textarea>
+      </div>
+      <h2>Advice / lifestyle modification</h2><textarea asp-for="Advice" class="form-control" rows="3"></textarea>
+      <h2>Follow up</h2>
+      <div class="row g-2">
+        <div class="col-md-3 @a">Review after sessions<input asp-for="ReviewSessions" class="form-control"></div>
+        <div class="col-md-3 @a">Or weeks<input asp-for="ReviewWeeks" class="form-control"></div>
+        <div class="col-md-3 @r">After days<input asp-for="FollowUpDays" class="form-control"></div>
+        <div class="col-md-3">Next visit date<input asp-for="NextVisitDate" class="form-control"></div>
+        <label class="col-md-3 @r"><input asp-for="OncePerWeek"> Once per week</label>
+        <label class="col-md-3 @r"><input asp-for="AsAdvised"> As advised</label>
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-3">Save visit</button> <a class="btn btn-link" asp-action="Index">Cancel</a>
+</form>

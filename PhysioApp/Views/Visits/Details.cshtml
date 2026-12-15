@@ -1,0 +1,72 @@
+@model Visit
+@{
+  var p = Model.Patient!; var rx = Model.IsRx;
+  string Box(bool on) => on ? "☑" : "☐";
+}
+<div class="no-print mb-2">
+  <button class="btn btn-primary" onclick="window.print()">Print</button>
+  <a class="btn btn-outline-secondary" asp-action="Form" asp-route-id="@Model.Id">Edit</a>
+  <a class="btn btn-outline-secondary" asp-controller="Patients" asp-action="History" asp-route-id="@p.Id">Patient history</a>
+</div>
+<div class="sheet">
+  <header class="split">
+    <div><img src="~/logo.png" alt="" class="logo" onerror="this.remove()"><div class="title">PHYSIO <span>FOR HEALTH</span></div>be fit stay fit.</div>
+    <div><div class="title">Dr. Buddhadeb Das (PT)</div><b>Physiotherapist | Sports and Orthopaedic Manual Therapist</b><br>
+      Specialist in Manual Therapy and Spinal Adjustment<br>BPT<br>Certified Sports and Orthopaedic Manual Therapist (CEOMT, DISOMT)<br>Yoga Wellness Instructor Certified by AYUSH</div>
+  </header>
+  <div class="bar">📞 8967755071 | 📍 Arrah Shibtala, Durgamandir, Durgapur - 713212
+    @if (rx) { <span>(Near Durgapur Handicapped's Happy Home &amp; Sarva Shiksha Mission) | Consultation by Appointment</span> }
+    else { <span>| By Appointment Only (Call / WhatsApp)</span> }
+  </div>
+  <p><b>@(rx ? "Name" : "Patient Name"):</b> @p.Name &emsp; <b>Date:</b> @Model.VisitDate.ToString("dd/MM/yyyy")<br>
+    <b>Age:</b> @Model.Age &emsp; <b>Gender:</b> @Box(p.Gender == "Male") Male @Box(p.Gender == "Female") Female @Box(p.Gender == "Other") Other &emsp; <b>Contact No.:</b> @p.ContactNo<br>
+    @if (rx) { <span><b>Occupation:</b> @p.Occupation &emsp; <b>Height:</b> @Model.HeightCm cm &emsp; <b>Weight:</b> @Model.WeightKg kg &emsp; <b>BMI:</b> @Model.Bmi</span> }
+    else { <span><b>Address:</b> @p.Address</span> }
+  </p>
+  <div class="cols">
+    <aside>
+      @if (rx)
+      {
+        <h2>Presenting complaints</h2>
+        @foreach (var c in Visit.ComplaintOptions) { <div>@Box(Model.Complaints.Contains(c)) @c</div> }
+        <div>Others: @Model.OtherComplaint</div>
+      }
+      <h2>@(rx ? "Pain area" : "Mark area of pain")</h2>
+      <partial name="_Body" model="Model.PainMarks" />
+      @if (!rx)
+      {
+        <h2>Pain scale (NRS)</h2>
+        <div class="split">@for (var i = 0; i <= 10; i++) { <span class="text-center">@(Model.PainScale == i ? "●" : "○")<br>@i</span> }</div>
+        <div class="split"><span>🙂 No pain</span><span>😐 Moderate</span><span>🙁 Worst</span></div>
+        <h2>Functional goals</h2><p class="text">@Model.FunctionalGoals</p>
+      }
+    </aside>
+    <section>
+      @if (!rx) { <h2>Chief complaints / history</h2><p class="text ruled">@Model.History</p> }
+      <h2>Clinical assessment / findings</h2><p class="text ruled">@Model.Findings</p>
+      <h2>Diagnosis</h2><p class="text ruled">@Model.Diagnosis</p>
+      @if (rx)
+      {
+        <h2>Treatment plan / prescription</h2>
+        <ol>@for (var i = 0; i < 5; i++) { <li class="ruled-line">@Model.Prescription.ElementAtOrDefault(i)</li> }</ol>
+        <h2>Advice / home programme</h2><p class="text ruled">@Model.Advice</p>
+        <p><b>Follow up:</b> @Box(Model.FollowUpDays != null) After @Model.FollowUpDays days &emsp; @Box(Model.OncePerWeek) Once per week &emsp; @Box(Model.AsAdvised) As advised</p>
+      }
+      else
+      {
+        <h2>Treatment plan</h2>
+        <div class="row">@foreach (var t in Visit.TreatmentOptions) { <div class="col-6">@Box(Model.Treatments.Contains(t)) @t</div> }
+          <div class="col-6">@Box(!string.IsNullOrEmpty(Model.OtherTreatment)) Other: @Model.OtherTreatment</div></div>
+        <h2>Home exercise programme</h2><p class="text ruled">@Model.HomeExercise</p>
+        <h2>Advice / lifestyle modification</h2><p class="text ruled">@Model.Advice</p>
+        <h2>Follow up</h2>
+        <p>Review after @Model.ReviewSessions session(s) / @Model.ReviewWeeks week(s) &emsp; <b>Next visit date:</b> @Model.NextVisitDate?.ToString("dd/MM/yyyy")</p>
+      }
+    </section>
+  </div>
+  @if (rx)
+  {
+    <footer class="split bar"><div>Manual Therapy | Sports Rehabilitation | Dry Needling &amp; Cupping | Yoga &amp; Wellness</div>
+      <div class="sign">Signature<br><b>Dr. Buddhadeb Das (PT)</b></div></footer>
+  }
+</div>

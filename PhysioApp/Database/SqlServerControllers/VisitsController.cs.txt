@@ -1,0 +1,53 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PhysioApp.Data;
+using PhysioApp.Models;
+
+namespace PhysioApp.Controllers;
+
+public class VisitsController(AppDbContext db) : Controller
+{
+    public async Task<IActionResult> Index(string? q, DateOnly? date)
+    {
+        var visits = db.Visits.Include(v => v.Patient).AsQueryable();
+        if (!string.IsNullOrWhiteSpace(q))
+            visits = visits.Where(v => v.Patient!.Name.Contains(q) || v.Patient.ContactNo.Contains(q));
+        if (date != null) visits = visits.Where(v => v.VisitDate == date);
+        ViewBag.Q = q;
+        ViewBag.Date = date?.ToString("yyyy-MM-dd");
+        return View(await visits.OrderByDescending(v => v.VisitDate).ThenByDescending(v => v.Id).Take(200).ToListAsync());
+    }
+
+    // id = edit a visit; patientId = new visit for an existing patient
+    public async Task<IActionResult> Form(int? id, int? patientId, string? type)
+    {
+        if (id != null) return await Find(id.Value) is { } found ? View(found) : NotFound();
+        var visit = new Visit { Patient = new Patient(), FormType = type == "Prescription" ? type : "Assessment" };
+        if (patientId != null && await db.Patients.FindAsync(patientId) is { } p)
+            (visit.Patient, visit.PatientId) = (p, p.Id);
+        return View(visit);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Save(Visit visit)
+    {
+        if (!ModelState.IsValid) return View("Form", visit);
+        visit.Patient!.Id = visit.PatientId;
+        visit.Prescription = visit.Prescription.Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
+        visit.NextVisitDate ??= visit.SuggestedNextVisit();
+        db.Update(visit);   // inserts when Id is 0, otherwise updates
+        await db.SaveChangesAsync();
+        return RedirectToAction(nameof(Details), new { id = visit.Id });
+    }
+
+    public async Task<IActionResult> Details(int id) => await Find(id) is { } v ? View(v) : NotFound();
+
+    [HttpPost]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await db.Visits.Where(v => v.Id == id).ExecuteDeleteAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    private Task<Visit?> Find(int id) => db.Visits.Include(v => v.Patient).FirstOrDefaultAsync(v => v.Id == id);
+}
